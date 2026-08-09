@@ -14,8 +14,10 @@ jobs:
         uses: appleboy/ssh-action@v1.2.0
         with:
           host: ${{ secrets.EC2_HOST }}
+          port: ${{ secrets.EC2_PORT }}
           username: ${{ secrets.EC2_USERNAME }}
           key: ${{ secrets.EC2_SSH_KEY }}
+          timeout: 2m
           script: |
             cd ~/dental-api
             git pull origin main
